@@ -36,12 +36,18 @@ jobs:
           fail-on-overdue: "true"
           fail-on-incomplete: "true"
       - name: Verify CSAF 2.0 VEX, ENISA SRP, and 64-hex SHA-256
+        env:
+          OUT_VALID: ${{ steps.cra.outputs.valid }}
+          OUT_COMPLETENESS: ${{ steps.cra.outputs.completeness-pct }}
+          OUT_MISSING: ${{ steps.cra.outputs.missing-fields-count }}
+          OUT_URGENCY: ${{ steps.cra.outputs.stage24h-urgency }}
+          OUT_SHA: ${{ steps.cra.outputs.sha256-digest }}
         run: |
-          test "${{ steps.cra.outputs.valid }}" = "true"
-          test "${{ steps.cra.outputs.completeness-pct }}" = "100"
-          test "${{ steps.cra.outputs.missing-fields-count }}" = "0"
-          test "${{ steps.cra.outputs.stage24h-urgency }}" = "URGENT"
-          echo "${{ steps.cra.outputs.sha256-digest }}" | grep -qE '^[0-9a-f]{64}$'
+          test "${OUT_VALID}" = "true"
+          test "${OUT_COMPLETENESS}" = "100"
+          test "${OUT_MISSING}" = "0"
+          test "${OUT_URGENCY}" = "URGENT"
+          printf '%s\n' "${OUT_SHA}" | grep -qE '^[0-9a-f]{64}$'
           node -e 'const c=JSON.parse(require("fs").readFileSync("out-cra/csaf-2.0-vex.json","utf8")); if (c.document.csaf_version!=="2.0" || c.document.category!=="csaf_vex") process.exit(1);'
           test -f out-cra/enisa-srp.json
           test -f out-cra/cra-art14-dossier.csv

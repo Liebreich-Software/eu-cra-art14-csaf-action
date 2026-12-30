@@ -1,0 +1,14 @@
+{
+  "reportRef": "CRA14-RED-OVERDUE-01",
+  "reportTrack": "vulnerability",
+  "manufacturer": "Example Vendor GmbH",
+  "productName": "Gateway v1.0",
+  "purl": "",
+  "cveId": "CVE-2026-99999",
+  "cvssScore": "9.1",
+  "csirt": "DE — BSI (National CSIRT Germany)",
+  "euStates": "DE",
+  "awarenessIso": "2026-12-20T00:00:00Z",
+  "summary": "Exploited remote vulnerability reported late without PURL or mitigation guidance.",
+  "mitigation": ""
+}

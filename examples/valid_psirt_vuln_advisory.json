@@ -1,0 +1,19 @@
+{
+  "reportRef": "CRA14-PSIRT-2026-001",
+  "reportTrack": "vulnerability",
+  "manufacturer": "Helios Industrial Telemetry GmbH (Synthetic Example)",
+  "psirtContact": "psirt@example.invalid",
+  "productName": "Helios Edge Gateway Firmware v3.4.1",
+  "purl": "pkg:npm/helios-rpc-deserializer@2.1.4",
+  "cveId": "CVE-2026-48192",
+  "cvssScore": "9.8",
+  "csirt": "DE — BSI (National CSIRT Germany)",
+  "euStates": "DE, FR, NL, AT, BE",
+  "exploitationStatus": "confirmed",
+  "userNotified": true,
+  "awarenessIso": "2026-12-30T00:00:00Z",
+  "fixAvailableIso": "2026-12-30T14:00:00Z",
+  "summary": "Active exploitation confirmed against unauthenticated RPC deserialization in bundled component helios-rpc-deserializer@2.1.4 enabling remote code execution.",
+  "mitigation": "Restrict TCP/8443 to internal VPN ACLs immediately and upgrade to firmware v3.4.2 shipping signed CycloneDX 1.6 SBOM and CSAF 2.0 VEX.",
+  "rootCause": "Untrusted object deserialization (CWE-502) in third-party RPC dependency introduced in v3.4.0."
+}

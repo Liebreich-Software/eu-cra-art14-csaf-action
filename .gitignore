@@ -1,0 +1,5 @@
+node_modules/
+cra-art14-dossier/
+out-*/
+bad_cvss.json
+*.log

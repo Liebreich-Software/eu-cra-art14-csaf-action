@@ -1,0 +1,69 @@
+name: CI — EU CRA Art. 14 ENISA & CSAF 2.0 VEX Action
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit, Jail & Security Tests (Node 20)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run RED -> GREEN test suite (0 dependencies)
+        run: npm test
+
+  valid-csaf-pass:
+    name: Action E2E — Valid CRA Art. 14 & CSAF 2.0 VEX PASS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run local action on 100% complete PSIRT vulnerability advisory
+        id: cra
+        uses: ./
+        with:
+          input-file: examples/valid_psirt_vuln_advisory.json
+          output-dir: out-cra
+          now-utc: "2026-12-30T04:00:00Z"
+          fail-on-overdue: "true"
+          fail-on-incomplete: "true"
+      - name: Verify CSAF 2.0 VEX, ENISA SRP, and 64-hex SHA-256
+        run: |
+          test "${{ steps.cra.outputs.valid }}" = "true"
+          test "${{ steps.cra.outputs.completeness-pct }}" = "100"
+          test "${{ steps.cra.outputs.missing-fields-count }}" = "0"
+          test "${{ steps.cra.outputs.stage24h-urgency }}" = "URGENT"
+          echo "${{ steps.cra.outputs.sha256-digest }}" | grep -qE '^[0-9a-f]{64}$'
+          node -e 'const c=JSON.parse(require("fs").readFileSync("out-cra/csaf-2.0-vex.json","utf8")); if (c.document.csaf_version!=="2.0" || c.document.category!=="csaf_vex") process.exit(1);'
+          test -f out-cra/enisa-srp.json
+          test -f out-cra/cra-art14-dossier.csv
+
+  overdue-or-invalid-red-gate:
+    name: Action E2E — Overdue/Incomplete & Invalid Schema RED Gate Proof
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify live RED exit=1 on overdue/incomplete advisory and exit=2 on invalid CVSS
+        run: |
+          set +e
+          node src/cli.js --input examples/overdue_and_incomplete_advisory.json --now-utc "2026-12-30T04:00:00Z" --output-dir out-red
+          rc1=$?
+          set -e
+          echo "RED overdue/incomplete exit code: $rc1"
+          test "$rc1" -eq 1
+
+          node -e 'const fs=require("fs"); const j=JSON.parse(fs.readFileSync("examples/valid_psirt_vuln_advisory.json","utf8")); j.cvssScore="12.0"; fs.writeFileSync("bad_cvss.json", JSON.stringify(j));'
+          set +e
+          node src/cli.js --input bad_cvss.json --now-utc "2026-12-30T04:00:00Z" --output-dir out-bad
+          rc2=$?
+          set -e
+          echo "RED invalid CVSS exit code: $rc2"
+          test "$rc2" -eq 2

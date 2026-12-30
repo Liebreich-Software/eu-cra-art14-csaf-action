@@ -1,0 +1,34 @@
+{
+  "name": "eu-cra-art14-csaf-action",
+  "version": "1.0.0",
+  "description": "Zero-egress EU Cyber Resilience Act (Reg. (EU) 2024/2847) Art. 14 ENISA SRP & OASIS CSAF 2.0 VEX GitHub Action & CLI — 24h/72h/14d/1M statutory clocks, SHA-256 integrity digest, 0 deps.",
+  "main": "src/index.js",
+  "bin": {
+    "eu-cra-art14-csaf": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test tests/cra14_action.test.mjs"
+  },
+  "keywords": [
+    "eu-cra",
+    "cyber-resilience-act",
+    "reg-2024-2847",
+    "csaf",
+    "csaf-2-0",
+    "vex",
+    "enisa",
+    "psirt",
+    "github-action",
+    "zero-egress"
+  ],
+  "author": "Liebreich Software <support@liebreichsoftware.com>",
+  "license": "Apache-2.0",
+  "homepage": "https://liebreichsoftware.com/tools/eu-cra-art14-enisa-report/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Liebreich-Software/eu-cra-art14-csaf-action.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

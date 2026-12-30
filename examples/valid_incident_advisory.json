@@ -1,0 +1,18 @@
+{
+  "reportRef": "CRA14-INCIDENT-2027-01",
+  "reportTrack": "incident",
+  "manufacturer": "Nordic Telemetry Systems AB (Synthetic Example)",
+  "psirtContact": "security@example.invalid",
+  "productName": "Nordic Field Controller OS v5.2.0",
+  "purl": "pkg:generic/nordic-update-agent@5.2.0",
+  "cveId": "CWE-347",
+  "cvssScore": "8.4",
+  "csirt": "SE — CERT-SE (Sweden)",
+  "euStates": "SE, FI, DK, DE, NL",
+  "exploitationStatus": "confirmed",
+  "userNotified": true,
+  "awarenessIso": "2027-01-28T10:00:00Z",
+  "summary": "Severe signing-key compromise impacting over-the-air update staging servers distributing unsigned package metadata to connected field controllers.",
+  "mitigation": "Revoked compromised signing certificate, rotated hardware-backed root keys, and published signed verification utility for all operators.",
+  "rootCause": "Misconfigured CI artifact credential scope allowing unauthorized signing-service invocation."
+}

@@ -1,0 +1,58 @@
+name: "EU CRA Art. 14 ENISA & CSAF 2.0 VEX Gate"
+description: "Zero-egress Reg. (EU) 2024/2847 Art. 14 (24h/72h/14d/1M clocks) ENISA SRP + OASIS CSAF 2.0 VEX generator & CI gate — 0 deps, SHA-256 digest."
+author: "Liebreich Software"
+branding:
+  icon: "lock"
+  color: "red"
+inputs:
+  input-file:
+    description: "Path to PSIRT / CRA Art. 14 advisory JSON file inside workspace."
+    required: true
+  output-dir:
+    description: "Output directory inside workspace for csaf-2.0-vex.json, enisa-srp.json, CWE-1236 cra-art14-dossier.csv, and Markdown summary."
+    required: false
+    default: "cra-art14-dossier"
+  now-utc:
+    description: "Optional ISO-8601 UTC timestamp for deterministic CI clock evaluation (defaults to current UTC time)."
+    required: false
+    default: ""
+  fail-on-overdue:
+    description: "Exit code 1 if either the 24h Early Warning or 72h Notification clock is OVERDUE."
+    required: false
+    default: "true"
+  fail-on-incomplete:
+    description: "Exit code 1 if any of the 7 mandatory CRA Art. 14 fields are missing (completeness < 100%)."
+    required: false
+    default: "true"
+  write-summary:
+    description: "Append CRA Art. 14 deadline clocks, readiness checklist, and SHA-256 digest to $GITHUB_STEP_SUMMARY."
+    required: false
+    default: "true"
+outputs:
+  valid:
+    description: "'true' if advisory schema & timestamps are valid, else 'false'."
+  completeness-pct:
+    description: "Percentage (0..100) of mandatory CRA Art. 14 fields populated."
+  missing-fields-count:
+    description: "Number of missing mandatory CRA Art. 14 fields."
+  stage24h-urgency:
+    description: "24h Early Warning clock status: OVERDUE, CRITICAL, URGENT, or ON_TRACK."
+  stage72h-urgency:
+    description: "72h Notification clock status: OVERDUE, CRITICAL, URGENT, or ON_TRACK."
+  stage24h-deadline-utc:
+    description: "ISO-8601 UTC deadline for Stage 1 (24h Early Warning)."
+  stage72h-deadline-utc:
+    description: "ISO-8601 UTC deadline for Stage 2 (72h Notification)."
+  stage-final-deadline-utc:
+    description: "ISO-8601 UTC deadline for Stage 3 (14d post-fix Vulnerability or 1-Month Incident Final Report)."
+  sha256-digest:
+    description: "64-hex SHA-256 integrity digest computed over canonical CRA Art. 14 payload."
+  csaf-vex-path:
+    description: "Path to generated OASIS CSAF 2.0 VEX JSON (csaf-2.0-vex.json)."
+  enisa-srp-path:
+    description: "Path to generated ENISA SRP JSON (enisa-srp.json)."
+  csv-path:
+    description: "Path to generated CWE-1236-safe CSV (cra-art14-dossier.csv)."
+runs:
+  using: "node20"
+  main: "src/index.js"

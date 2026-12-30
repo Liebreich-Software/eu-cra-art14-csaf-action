@@ -1,5 +1,5 @@
 name: "EU CRA Art. 14 ENISA & CSAF 2.0 VEX Gate"
-description: "Zero-egress Reg. (EU) 2024/2847 Art. 14 (24h/72h/14d/1M clocks) ENISA SRP + OASIS CSAF 2.0 VEX generator & CI gate — 0 deps, SHA-256 digest."
+description: "Zero-egress EU CRA Art. 14 (24h/72h/14d/1M clocks) ENISA SRP & OASIS CSAF 2.0 VEX CI gate with SHA-256."
 author: "Liebreich Software"
 branding:
   icon: "lock"

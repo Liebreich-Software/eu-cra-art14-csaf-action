@@ -7,7 +7,7 @@
 > Automated PSIRT CI validator & artifact generator for **Art. 14(1)–(2) Actively Exploited Vulnerabilities** (`24h` Early Warning · `72h` Notification · `14d` post-fix Final Report) and **Art. 14(3)–(4) Severe Security Incidents** (`24h` · `72h` · `1-Month` Final Report) — emits valid **OASIS CSAF 2.0 VEX** (`csaf-2.0-vex.json`), **ENISA SRP JSON** (`enisa-srp.json`), **CWE-1236 safe CSV**, and a deterministic **SHA-256 integrity digest** with **0 runtime dependencies** and **0 network egress**.
 
 - **Interactive Zero-Egress Browser CRA Art. 14 Generator (`connect-src 'none'`):** [liebreichsoftware.com/tools/eu-cra-art14-enisa-report/](https://liebreichsoftware.com/tools/eu-cra-art14-enisa-report/)
-- **Continuous IDE & CI SBOM / CRA Guard Pro (`v1.0.1 .vsix`, `€29/mo` Team / `€79/mo` Org · Final Prices per § 19 UStG):** [liebreichsoftware.com/apps/sbom-cra-guard/](https://liebreichsoftware.com/apps/sbom-cra-guard/) · [CRA-Vault GitHub Action](https://github.com/Liebreich-Software/cra-vault-action)
+- **Continuous IDE & CI SBOM / CRA Guard (`v1.0.1 .vsix`, `€29/mo` Team / `€79/mo` Org · Final Prices per § 19 UStG):** [liebreichsoftware.com/apps/sbom-cra-guard/](https://liebreichsoftware.com/apps/sbom-cra-guard/) · [Canonical CRA SBOM Action (`cra-sbom-guard-action@v1`)](https://github.com/Liebreich-Software/cra-sbom-guard-action)
 
 ---
 

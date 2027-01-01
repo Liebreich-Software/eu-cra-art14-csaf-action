@@ -2,6 +2,7 @@
 
 [![CI — EU CRA Art. 14 ENISA & CSAF 2.0 VEX Action](https://github.com/Liebreich-Software/eu-cra-art14-csaf-action/actions/workflows/ci.yml/badge.svg)](https://github.com/Liebreich-Software/eu-cra-art14-csaf-action/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-Install%20Action-238636.svg)](https://github.com/marketplace/actions/eu-cra-art-14-enisa-csaf-2-0-vex-gate)
 
 > **EU Cyber Resilience Act (`Reg. (EU) 2024/2847`, Art. 14 — Mandatory Reporting in Force Since 11 September 2026)**
 > Automated PSIRT CI validator & artifact generator for **Art. 14(1)–(2) Actively Exploited Vulnerabilities** (`24h` Early Warning · `72h` Notification · `14d` post-fix Final Report) and **Art. 14(3)–(4) Severe Security Incidents** (`24h` · `72h` · `1-Month` Final Report) — emits valid **OASIS CSAF 2.0 VEX** (`csaf-2.0-vex.json`), **ENISA SRP JSON** (`enisa-srp.json`), **CWE-1236 safe CSV**, and a deterministic **SHA-256 integrity digest** with **0 runtime dependencies** and **0 network egress**.
